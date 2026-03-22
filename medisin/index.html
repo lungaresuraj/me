@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24/7 Medisin | Medical Shop Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 100%);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #0f172a;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .logo h2 {
+            color: #2dd4bf;
+            font-size: 1.6rem;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links .active {
+            background: #2dd4bf;
+            color: #0f172a;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card h3 {
+            color: #0f172a;
+            border-left: 5px solid #2dd4bf;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: #334155;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2dd4bf;
+            box-shadow: 0 0 0 3px rgba(45,212,191,0.2);
+        }
+
+        button {
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            background: #2dd4bf;
+            color: #0f172a;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc2626;
+        }
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+        .btn-success {
+            background: #10b981;
+        }
+        .btn-warning {
+            background: #f59e0b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 5px solid #10b981;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 5px solid #dc2626;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .badge {
+            background: #2dd4bf;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: #0f172a;
+            color: #94a3b8;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+            table {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <h2>🏥 24/7 Medisin</h2>
+            <p>📍 Shop Location: Main Road, City Central - 24/7 Open</p>
+        </div>
+        <div class="nav-links">
+            <a href="#" id="logoutBtn" style="background:#2dd4bf20;">🚪 Logout</a>
+        </div>
+    </div>
+
+    <div class="container" id="appContainer">
+        <!-- dynamic content via js/php will be rendered here, but we use php includes style -->
+    </div>
+
+    <footer>
+        <p>🚑 Emergency Contact: +91 98765 43210 | Ambulance: 108 | 24/7 Medisin - Your Health Our Priority</p>
+    </footer>
+
+    <script>
+        // Simple client-side routing: we'll redirect to PHP endpoints for actions,
+        // but to have clean UX we build main interface with fetch API.
+        // However, we need PHP backend to serve data. We'll create separate PHP files.
+        // For seamless experience, we embed the entire system with PHP logic on same page.
+        // Actually we design as single PHP file with session and DB.
+    </script>
+</body>
+</html>
+
+<?php
+// ======================== 24/7 MEDISIN - COMPLETE SYSTEM ========================
+// File: index.php (run on server with MySQL)
+// Includes: Login (Staff/Admin), Product Management (Pills & others), Emergency Contact, Shop Location
+
+session_start();
+require_once 'config.php'; // database config
+
+// Handle Logout
+if (isset($_GET['logout'])) {
+    session_destroy();
+    header("Location: index.php");
+    exit;
+}
+
+// Default Products (Pills and other products) insertion on first run
+function initializeDefaultProducts($conn) {
+    $check = $conn->query("SELECT COUNT(*) as total FROM products");
+    $row = $check->fetch_assoc();
+    if ($row['total'] == 0) {
+        $defaults = [
+            ['Paracetamol 500mg', 'Pill', 25.00, 100, 'Fever & Pain relief'],
+            ['Ibuprofen 400mg', 'Pill', 45.50, 80, 'Anti-inflammatory'],
+            ['Amoxicillin 250mg', 'Antibiotic', 120.00, 50, 'Bacterial infections'],
+            ['Vitamin C 1000mg', 'Supplement', 85.00, 200, 'Immunity booster'],
+            ['Cough Syrup', 'Syrup', 95.00, 40, 'Dry cough relief'],
+            ['Bandages Pack', 'First Aid', 35.00, 150, 'Sterile gauze'],
+            ['Blood Pressure Monitor', 'Device', 2200.00, 10, 'Digital BP machine'],
+            ['Sanitizer 500ml', 'Hygiene', 120.00, 90, 'Alcohol based']
+        ];
+        $stmt = $conn->prepare("INSERT INTO products (name, category, price, stock, description) VALUES (?, ?, ?, ?, ?)");
+        foreach ($defaults as $item) {
+            $stmt->bind_param("ssdis", $item[0], $item[1], $item[2], $item[3], $item[4]);
+            $stmt->execute();
+        }
+        $stmt->close();
+    }
+}
+
+// Handle Login
+$login_error = "";
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
+    $username = trim($_POST['username']);
+    $password = trim($_POST['password']);
+    $role = $_POST['role'];
+    
+    if ($role === 'admin') {
+        // Admin hardcoded for demo (you can replace with DB admin table)
+        if ($username === 'admin' && $password === 'admin123') {
+            $_SESSION['user'] = 'admin';
+            $_SESSION['role'] = 'admin';
+            $_SESSION['name'] = 'Administrator';
+            header("Location: index.php");
+            exit;
+        } else {
+            $login_error = "Invalid admin credentials!";
+        }
+    } elseif ($role === 'staff') {
+        $stmt = $conn->prepare("SELECT * FROM staff WHERE username=? AND password=?");
+        $stmt->bind_param("ss", $username, $password);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        if ($result->num_rows === 1) {
+            $staff = $result->fetch_assoc();
+            $_SESSION['user'] = $staff['username'];
+            $_SESSION['role'] = 'staff';
+            $_SESSION['name'] = $staff['fullname'];
+            header("Location: index.php");
+            exit;
+        } else {
+            $login_error = "Invalid staff credentials!";
+        }
+        $stmt->close();
+    }
+}
+
+// Create staff table if not exists (for staff login)
+$conn->query("CREATE TABLE IF NOT EXISTS staff (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    fullname VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)");
+
+// Insert default staff if empty
+$checkStaff = $conn->query("SELECT COUNT(*) as total FROM staff");
+$staffRow = $checkStaff->fetch_assoc();
+if ($staffRow['total'] == 0) {
+    $conn->query("INSERT INTO staff (username, password, fullname) VALUES ('staff1', 'staff123', 'John Carter'), ('jane_pharm', 'pharm123', 'Jane Doe')");
+}
+
+// Products table
+$conn->query("CREATE TABLE IF NOT EXISTS products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(200) NOT NULL,
+    category VARCHAR(100),
+    price DECIMAL(10,2) NOT NULL,
+    stock INT DEFAULT 0,
+    description TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)");
+
+// Orders table for tracking sales (optional)
+$conn->query("CREATE TABLE IF NOT EXISTS orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    product_id INT,
+    quantity INT,
+    total_price DECIMAL(10,2),
+    sold_by VARCHAR(50),
+    sale_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL
+)");
+
+initializeDefaultProducts($conn);
+
+// Handle Add Product (Admin Only)
+if (isset($_POST['add_product']) && isset($_SESSION['role']) && $_SESSION['role'] === 'admin') {
+    $name = $_POST['name'];
+    $category = $_POST['category'];
+    $price = $_POST['price'];
+    $stock = $_POST['stock'];
+    $desc = $_POST['description'];
+    $stmt = $conn->prepare("INSERT INTO products (name, category, price, stock, description) VALUES (?, ?, ?, ?, ?)");
+    $stmt->bind_param("ssdis", $name, $category, $price, $stock, $desc);
+    $stmt->execute();
+    $stmt->close();
+    $success_msg = "Product added successfully!";
+}
+
+// Handle Update Stock (Admin/Staff both)
+if (isset($_POST['update_stock']) && isset($_SESSION['role'])) {
+    $pid = $_POST['product_id'];
+    $new_stock = $_POST['stock'];
+    $stmt = $conn->prepare("UPDATE products SET stock = ? WHERE id = ?");
+    $stmt->bind_param("ii", $new_stock, $pid);
+    $stmt->execute();
+    $stmt->close();
+    $success_msg = "Stock updated!";
+}
+
+// Handle Delete Product (Admin only)
+if (isset($_GET['delete']) && $_SESSION['role'] === 'admin') {
+    $id = intval($_GET['delete']);
+    $conn->query("DELETE FROM products WHERE id = $id");
+    header("Location: index.php");
+    exit;
+}
+
+// Handle Sale / Purchase (Both roles)
+if (isset($_POST['sell_product']) && isset($_SESSION['user'])) {
+    $pid = $_POST['product_id'];
+    $qty = intval($_POST['quantity']);
+    // fetch product price and stock
+    $prod = $conn->query("SELECT price, stock FROM products WHERE id = $pid")->fetch_assoc();
+    if ($prod && $prod['stock'] >= $qty && $qty > 0) {
+        $total = $prod['price'] * $qty;
+        $newStock = $prod['stock'] - $qty;
+        $conn->query("UPDATE products SET stock = $newStock WHERE id = $pid");
+        $stmt = $conn->prepare("INSERT INTO orders (product_id, quantity, total_price, sold_by) VALUES (?, ?, ?, ?)");
+        $stmt->bind_param("iids", $pid, $qty, $total, $_SESSION['name']);
+        $stmt->execute();
+        $stmt->close();
+        $success_msg = "Sale recorded! Total: ₹$total";
+    } else {
+        $error_msg = "Insufficient stock or invalid quantity!";
+    }
+}
+
+// If not logged in, show login form
+if (!isset($_SESSION['role'])) {
+    ?>
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>24/7 Medisin Login</title>
+        <style>
+            body {
+                background: linear-gradient(135deg, #0f172a, #1e293b);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                font-family: 'Segoe UI', sans-serif;
+            }
+            .login-card {
+                background: white;
+                padding: 2rem;
+                border-radius: 32px;
+                width: 380px;
+                box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+                text-align: center;
+            }
+            .login-card h2 {
+                color: #0f172a;
+                margin-bottom: 1rem;
+            }
+            .login-card input, .login-card select {
+                margin-bottom: 1rem;
+            }
+            .emergency {
+                margin-top: 1rem;
+                font-size: 0.8rem;
+                color: #dc2626;
+                font-weight: bold;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="login-card">
+            <h2>🏥 24/7 Medisin</h2>
+            <p>Shop Location: Main Road, City Central</p>
+            <p style="color:#2dd4bf;">⚕️ Always Open</p>
+            <?php if ($login_error): ?>
+                <div style="background:#fee2e2; padding:0.5rem; border-radius:12px; color:red;"><?php echo $login_error; ?></div>
+            <?php endif; ?>
+            <form method="POST">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <select name="role">
+                    <option value="staff">Staff Login</option>
+                    <option value="admin">Admin Login</option>
+                </select>
+                <button type="submit" name="login">Login</button>
+            </form>
+            <div class="emergency">
+                🚨 Emergency Contact: +91 98765 43210 | Ambulance: 108
+            </div>
+            <hr>
+            <small>Demo: Admin (admin/admin123) | Staff (staff1/staff123)</small>
+        </div>
+    </body>
+    </html>
+    <?php
+    exit;
+}
+
+// ========== DASHBOARD AFTER LOGIN ==========
+$role = $_SESSION['role'];
+$userName = $_SESSION['name'];
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24/7 Medisin | Dashboard</title>
+    <link rel="stylesheet" href="style_embed">
+    <style>
+        *{ margin:0; padding:0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif;}
+        body{ background:#f8fafc;}
+        .navbar{ background:#0f172a; color:white; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center;}
+        .logo h2{ color:#2dd4bf;}
+        .nav-links a{ color:white; margin-left:1.2rem; text-decoration:none; background:#2dd4bf20; padding:0.4rem 1rem; border-radius:20px;}
+        .container{ max-width:1300px; margin:2rem auto; padding:0 2rem;}
+        .card{ background:white; border-radius:24px; padding:1.5rem; margin-bottom:2rem; box-shadow:0 4px 12px rgba(0,0,0,0.05);}
+        .card h3{ border-left:5px solid #2dd4bf; padding-left:1rem; margin-bottom:1rem;}
+        .flex-row{ display:flex; gap:1rem; flex-wrap:wrap; align-items:center;}
+        input, select, textarea{ padding:0.6rem; border-radius:12px; border:1px solid #cbd5e1; width:100%;}
+        button{ background:#0f172a; color:white; padding:0.5rem 1.2rem; border-radius:30px; border:none; cursor:pointer;}
+        button:hover{ background:#2dd4bf;}
+        table{ width:100%; border-collapse:collapse;}
+        th, td{ padding:0.8rem; text-align:left; border-bottom:1px solid #e2e8f0;}
+        .badge-admin{ background:#facc15; color:#0f172a; padding:0.2rem 0.6rem; border-radius:30px;}
+        .badge-staff{ background:#2dd4bf;}
+        .alert{ padding:0.8rem; border-radius:12px; margin-bottom:1rem;}
+        .alert-success{ background:#d1fae5; color:#065f46;}
+        .alert-error{ background:#fee2e2; color:#991b1b;}
+        footer{ text-align:center; padding:1rem; background:#0f172a; color:#94a3b8; margin-top:2rem;}
+        .shop-loc{ font-size:0.9rem; background:#e2e8f0; display:inline-block; padding:0.2rem 1rem; border-radius:50px;}
+        @media(max-width:700px){ table{ font-size:0.7rem;} .container{ padding:0 1rem;}}
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">
+        <h2>🏥 24/7 Medisin</h2>
+        <div class="shop-loc">📍 Location: Main Road, Central Market - Open 24/7</div>
+    </div>
+    <div>
+        <span style="margin-right:1rem;">👋 <?php echo htmlspecialchars($userName); ?> (<?php echo ucfirst($role); ?>)</span>
+        <a href="?logout=1">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <?php if(isset($success_msg)): ?>
+        <div class="alert alert-success">✅ <?php echo $success_msg; ?></div>
+    <?php endif; ?>
+    <?php if(isset($error_msg)): ?>
+        <div class="alert alert-error">⚠️ <?php echo $error_msg; ?></div>
+    <?php endif; ?>
+
+    <!-- Emergency Contact Banner -->
+    <div class="card" style="background: #fffbeb; border-left: 6px solid #dc2626;">
+        <h3>🚑 Emergency & Contact</h3>
+        <p><strong>📞 24/7 Helpline:</strong> +91 98765 43210 &nbsp; | &nbsp; 🚨 Ambulance: 108 &nbsp; | &nbsp; 🩺 Doctor on Call: +91 9988776655</p>
+        <p><strong>🏪 Shop Address:</strong> 24/7 Medisin, Shop No.4, Central Plaza, Main Street, City - 400001</p>
+    </div>
+
+    <?php if($role === 'admin'): ?>
+        <!-- Admin Section: Add Product -->
+        <div class="card">
+            <h3>➕ Add New Medicine / Product</h3>
+            <form method="POST">
+                <div class="flex-row">
+                    <input type="text" name="name" placeholder="Product Name" required style="flex:2">
+                    <input type="text" name="category" placeholder="Category (Pill, Syrup, etc)" style="flex:1">
+                    <input type="number" step="0.01" name="price" placeholder="Price (₹)" required style="flex:1">
+                    <input type="number" name="stock" placeholder="Stock Qty" required style="flex:1">
+                </div>
+                <textarea name="description" placeholder="Description" rows="2"></textarea>
+                <button type="submit" name="add_product" style="margin-top:0.8rem;">➕ Add Product</button>
+            </form>
+        </div>
+    <?php endif; ?>
+
+    <!-- Stock Update & Sell Card (Both roles) -->
+    <div class="card">
+        <h3>💊 Manage Inventory & Sales</h3>
+        <div class="flex-row" style="justify-content: space-between;">
+            <div style="flex:1">
+                <form method="POST">
+                    <label>Update Stock (Select Product)</label>
+                    <select name="product_id" required>
+                        <?php 
+                        $allProds = $conn->query("SELECT id, name, stock FROM products ORDER BY name");
+                        while($p = $allProds->fetch_assoc()):
+                        ?>
+                        <option value="<?= $p['id'] ?>"><?= htmlspecialchars($p['name']) ?> (Current: <?= $p['stock'] ?>)</option>
+                        <?php endwhile; ?>
+                    </select>
+                    <input type="number" name="stock" placeholder="New Stock Quantity" required>
+                    <button type="submit" name="update_stock">📦 Update Stock</button>
+                </form>
+            </div>
+            <div style="flex:1">
+                <form method="POST">
+                    <label>💸 Sell Product (Point of Sale)</label>
+                    <select name="product_id" required>
+                        <?php 
+                        $sellProds = $conn->query("SELECT id, name, price, stock FROM products WHERE stock>0 ORDER BY name");
+                        while($sp = $sellProds->fetch_assoc()):
+                        ?>
+                        <option value="<?= $sp['id'] ?>"><?= htmlspecialchars($sp['name']) ?> - ₹<?= $sp['price'] ?> (Stock: <?= $sp['stock'] ?>)</option>
+                        <?php endwhile; ?>
+                    </select>
+                    <input type="number" name="quantity" placeholder="Quantity" required min="1">
+                    <button type="submit" name="sell_product" class="btn-success" style="background:#10b981;">💵 Record Sale</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products List with Actions -->
+    <div class="card">
+        <h3>📋 Current Stock (Pills & Products)</h3>
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Name</th><th>Category</th><th>Price (₹)</th><th>Stock</th><th>Description</th>
+                <?php if($role === 'admin'): ?><th>Actions</th><?php endif; ?>
+                </tr>
+            </thead>
+            <tbody>
+                <?php 
+                $products = $conn->query("SELECT * FROM products ORDER BY id DESC");
+                while($row = $products->fetch_assoc()):
+                ?>
+                <tr>
+                    <td><?= $row['id'] ?></td>
+                    <td><strong><?= htmlspecialchars($row['name']) ?></strong></td>
+                    <td><?= htmlspecialchars($row['category']) ?></td>
+                    <td>₹<?= number_format($row['price'],2) ?></td>
+                    <td><?= $row['stock'] ?></td>
+                    <td><?= htmlspecialchars($row['description']) ?></td>
+                    <?php if($role === 'admin'): ?>
+                    <td><a href="?delete=<?= $row['id'] ?>" onclick="return confirm('Delete this product?')" style="color:red; text-decoration:none;">🗑️ Delete</a></td>
+                    <?php endif; ?>
+                </tr>
+                <?php endwhile; ?>
+            </tbody>
+        </table>
+        <p style="margin-top:1rem; font-size:0.8rem; background:#eef2ff; padding:0.5rem; border-radius:12px;">⭐ Default Pills and other products preloaded: Paracetamol, Ibuprofen, Antibiotics, First Aid, BP Monitor etc.</p>
+    </div>
+
+    <!-- Recent Sales / Orders (Both) -->
+    <div class="card">
+        <h3>📊 Recent Sales Transactions</h3>
+        <table>
+            <thead><tr><th>Product</th><th>Qty</th><th>Total (₹)</th><th>Sold By</th><th>Date</th></tr></thead>
+            <tbody>
+                <?php 
+                $sales = $conn->query("SELECT o.*, p.name as pname FROM orders o LEFT JOIN products p ON o.product_id = p.id ORDER BY o.sale_date DESC LIMIT 15");
+                if($sales->num_rows == 0){
+                    echo "<tr><td colspan='5'>No sales yet. Record a sale!</td></tr>";
+                } else {
+                    while($sale = $sales->fetch_assoc()){
+                        echo "<tr><td>".htmlspecialchars($sale['pname'])."</td><td>{$sale['quantity']}</td><td>₹".number_format($sale['total_price'],2)."</td><td>{$sale['sold_by']}</td><td>{$sale['sale_date']}</td></tr>";
+                    }
+                }
+                ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<footer>
+    <p>🏥 24/7 Medisin - Always Open | Emergency Contact: +91 98765 43210 | Your Health Companion</p>
+</footer>
+</body>
+</html>
+<?php
+// config.php should be in same directory.
+// Create config.php with database credentials
+if(!file_exists('config.php')){
+    // Write config file automatically
+    $configContent = "<?php\n\$host = 'localhost';\n\$user = 'root';\n\$pass = '';\n\$dbname = 'medicin_db';\n\$conn = new mysqli(\$host, \$user, \$pass, \$dbname);\nif(\$conn->connect_error) die('DB Connection Failed');\n?>";
+    file_put_contents('config.php', $configContent);
+    // Auto create database and tables
+    $tempConn = new mysqli('localhost', 'root', '');
+    $tempConn->query("CREATE DATABASE IF NOT EXISTS medicin_db");
+    $tempConn->select_db('medicin_db');
+    // staff, products, orders creation will be handled again but it's fine.
+    $tempConn->close();
+}
+require_once 'config.php';
+?>

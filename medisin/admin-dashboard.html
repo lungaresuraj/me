@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24/7 Medisin - Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <h2>🏥 24/7 Medisin</h2>
+            <div class="shop-info">📍 Shop No.4, Central Plaza, Main Street, City - 400001 | ☎️ +91 98765 43210</div>
+        </div>
+        <div class="nav-links">
+            <a href="about.html" style="color: white; text-decoration: none; margin-right: 1rem;">ℹ️ About</a>
+            <span class="user-info">👋 Admin: <span class="user-name"></span></span>
+            <button onclick="AuthManager.logout()" class="logout-btn">Logout</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div id="message"></div>
+        
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Products</div>
+                <div class="stat-value" id="total-products">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Low Stock Items (&lt;20)</div>
+                <div class="stat-value" id="low-stock">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Today's Sales</div>
+                <div class="stat-value" id="total-sales">₹0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Today's Orders</div>
+                <div class="stat-value" id="total-orders">0</div>
+            </div>
+        </div>
+        
+        <!-- Quick Info Card - Shop Location -->
+        <div class="card" style="background: linear-gradient(135deg, #2dd4bf20, #0f172a20);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h3>📍 Visit Our Store</h3>
+                    <p>Shop No.4, Central Plaza, Main Street, City - 400001</p>
+                    <p>🕐 Open 24/7 | 🚑 Emergency Services Available</p>
+                    <p>📞 Emergency: +91 98765 43210 | 🚑 Ambulance: 108</p>
+                </div>
+                <div>
+                    <a href="about.html" style="background: #0f172a; color: white; padding: 0.75rem 1.5rem; border-radius: 30px; text-decoration: none; display: inline-block;">
+                        📖 Learn More About Us
+                    </a>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Shop+No.4+Central+Plaza+Main+Street+City" target="_blank" style="background: #2dd4bf; color: #0f172a; padding: 0.75rem 1.5rem; border-radius: 30px; text-decoration: none; display: inline-block; margin-left: 0.5rem;">
+                        🗺️ Get Directions
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Add Product Button -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">➕ Product Management</h3>
+                <button onclick="openModal('add-product-modal')">+ Add New Product</button>
+            </div>
+        </div>
+        
+        <!-- Products Table -->
+        <div class="card">
+            <h3 class="card-title">📦 Current Stock (Pills & Products)</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price (₹)</th>
+                            <th>Stock</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Recent Orders -->
+        <div class="card">
+            <h3 class="card-title">📊 Recent Sales Transactions</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Total (₹)</th>
+                            <th>Sold By</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Product Modal -->
+    <div id="add-product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Medicine / Product</h3>
+                <span class="close-modal" onclick="closeModal('add-product-modal')">&times;</span>
+            </div>
+            <form id="add-product-form" onsubmit="event.preventDefault(); addProduct()">
+                <div class="form-group">
+                    <label>Product Name *</label>
+                    <input type="text" id="product-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Category (Pill, Syrup, Device, etc.)</label>
+                    <input type="text" id="product-category" placeholder="e.g., Pill, Syrup, Device">
+                </div>
+                <div class="form-group">
+                    <label>Price (₹) *</label>
+                    <input type="number" id="product-price" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Stock Quantity *</label>
+                    <input type="number" id="product-stock" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="product-desc" rows="3" placeholder="Product description..."></textarea>
+                </div>
+                <button type="submit">Add Product</button>
+            </form>
+        </div>
+    </div>
+    
+    <footer>
+        <p>🏥 24/7 Medisin - Always Open | 📞 Emergency: +91 98765 43210 | 🚑 Ambulance: 108</p>
+        <p>📍 Shop Location: Shop No.4, Central Plaza, Main Street, City - 400001</p>
+        <p>
+            <a href="about.html" style="color: #2dd4bf; text-decoration: none;">📖 About Us</a> | 
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Shop+No.4+Central+Plaza+Main+Street+City" target="_blank" style="color: #2dd4bf; text-decoration: none;">🗺️ Get Directions</a>
+        </p>
+        <p>© 2024 24/7 Medisin | Your Health, Our Priority</p>
+    </footer>
+    
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24/7 Medisin - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <h2>🏥 24/7 Medisin</h2>
+            <p>📍 Shop No.4, Central Plaza, Main Street, City - 400001</p>
+            <p style="color: #2dd4bf; margin: 0.5rem 0;">⚕️ Open 24/7 | Emergency Service Available</p>
+            
+            <div id="message"></div>
+            
+            <form onsubmit="event.preventDefault(); AuthManager.login()">
+                <div class="form-group">
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <div class="form-group">
+                    <select id="role">
+                        <option value="staff">Staff Login</option>
+                        <option value="admin">Admin Login</option>
+                    </select>
+                </div>
+                <button type="submit" style="width: 100%;">Login</button>
+            </form>
+            
+            <div style="text-align: center; margin: 1rem 0;">
+                <a href="about.html" style="color: #2dd4bf; text-decoration: none;">ℹ️ About Us & Location</a>
+            </div>
+            
+            <div class="emergency-contact">
+                <strong>🚨 24/7 Emergency Helpline</strong><br>
+                📞 +91 98765 43210<br>
+                🚑 Ambulance: 108<br>
+                🩺 Doctor on Call: +91 9988776655
+            </div>
+            
+            <hr style="margin: 1rem 0;">
+            <small>
+                <strong>Demo Accounts:</strong><br>
+                Admin: admin / admin123<br>
+                Staff: staff1 / staff123
+            </small>
+        </div>
+    </div>
+    
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
